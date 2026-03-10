@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMasterMinds</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/category.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/lessons.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/question.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/result.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/leaderboard.css' %}">
+    
+
+
+
+
+</head>
+<body>
+    <header>
+        <h1>QuizMasterMinds</h1>
+        {% if user.is_authenticated %}
+        
+        {% endif %}
+        <div class="theme-toggle">
+            <button id="dark-mode-toggle" class="theme-btn">
+                <span class="light-icon">☀️</span>
+                <span class="dark-icon">🌙</span>
+            </button>
+        </div>
+    </header>
+    
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 QuizMasterMinds</p>
+    </footer>
+    
+    <script src="{% static 'js/script.js' %}"></script>
+    {% block javascript %}{% endblock %}
+</body>
+</html>

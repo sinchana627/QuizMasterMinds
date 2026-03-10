@@ -1,0 +1,103 @@
+/* General Styling */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Question Container */
+.question-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 400px;
+}
+
+/* Quiz Info */
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+/* Timer Bar */
+.timer {
+    height: 8px;
+    background: #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.timer-bar {
+    height: 100%;
+    width: 100%;
+    background: #ff4b2b;
+    transition: width linear;
+}
+
+/* Question Text */
+h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Choices Container */
+.choices-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Choice Buttons */
+.choice-btn {
+    background: linear-gradient(45deg, #4CAF50, #388E3C);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.choice-btn:hover {
+    background: linear-gradient(45deg, #768077, #616c62);
+    transform: scale(1.05);
+}
+
+.choice-btn:active {
+    transform: scale(0.95);
+    background: linear-gradient(45deg, #637364, #6d876e);
+}
+
+/* Correct & Incorrect Feedback */
+.correct {
+    background: #4CAF50 !important;
+}
+
+.incorrect {
+    background: #ff4b2b !important;
+}
+
+/* Responsive Design */
+@media (max-width: 500px) {
+    .question-container {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .choice-btn {
+        font-size: 14px;
+        padding: 10px;
+    }
+}

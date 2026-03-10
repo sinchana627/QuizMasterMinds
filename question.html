@@ -1,0 +1,58 @@
+{% extends 'quiz/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="question-container">
+    <div class="quiz-info">
+        <span>Question {{ question_number }}/{{ total_questions }}</span>
+        <span>Lives: {{ lives }}</span>
+        <span>Score: {{ score }}</span>
+    </div>
+
+    <div class="timer">
+        <div class="timer-bar"></div>
+    </div>
+
+    <!-- Clean dynamic numbering -->
+    <h2>{{ question_number }}. {{ question.text }}</h2>
+
+    <form method="post" action="{% url 'check_answer' %}" class="choice-form">
+        {% csrf_token %}
+        <input type="hidden" id="choice-id-input" name="choice_id" value="">
+
+        <div class="choices-container">
+            {% for choice in choices %}
+            <button type="button" class="choice-btn" data-choice-id="{{ choice.id }}" data-is-correct="{{ choice.is_correct }}">
+                {{ choice.text }}
+            </button>
+            {% endfor %}
+        </div>
+    </form>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/question.css' %}">
+
+{% endblock %}
+
+{% block javascript %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Timer logic
+        startTimer(10, function () {
+            const choices = document.querySelectorAll('.choice-btn');
+            const randomChoice = choices[Math.floor(Math.random() * choices.length)];
+            document.getElementById('choice-id-input').value = randomChoice.dataset.choiceId;
+            document.querySelector('.choice-form').submit();
+        });
+
+        // On click choice
+        document.querySelectorAll('.choice-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.getElementById('choice-id-input').value = btn.dataset.choiceId;
+                document.querySelector('.choice-form').submit();
+            });
+        });
+    });
+</script>
+{% endblock %}

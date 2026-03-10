@@ -1,0 +1,134 @@
+<div class="dashboard-container">
+    <div style="display: flex; justify-content: center; align-items: center; background-color: rgb(247, 243, 247); padding: 10px 20px; color: rgb(12, 12, 12); font-size: 20px; border-bottom: 2px solid #444;">
+        <h2 style="margin: 0; font-weight: bold;">Hi, {{ user.username }}</h2>
+    </div>
+</div>
+
+{% block content %}
+<div class="container">
+    <nav>
+        <a href="{% url 'leaderboard' %}" class="btn btn-primary">Leaderboard</a>
+        <a href="{% url 'home' %}" class="btn btn-primary">Home</a>
+        <a href="{% url 'logout' %}" class="btn btn-primary">Logout</a>
+    </nav>
+    <h2 class="title">Lessons</h2>
+    <p class="subtitle">Use these lessons to get a better understanding of each category</p>
+   
+    <div class="lesson-list">
+        <!-- General Knowledge -->
+        <a href="/lessons/general-knowledge" class="lesson-item">
+            <img src="https://u3asunshine.org.au/newweb/wp-content/uploads/2021/10/general-knowledge.jpg" alt="General Knowledge">
+            <span>General Knowledge</span>
+        </a>
+
+        <!-- Sports -->
+        <a href="/lessons/sports" class="lesson-item">
+            <img src="https://www.gpgcjaiharikhal.ac.in/img/sports.jpg" alt="Sports">
+            <span>Sports</span>
+        </a>
+
+        <!-- Art & Culture -->
+        <a href="/lessons/art-culture" class="lesson-item">
+            <img src="https://i.ytimg.com/vi/7QuCvgJUDyU/maxresdefault.jpg" alt="Art & Culture">
+            <span>Art & Culture</span>
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .title {
+        font-size: 24px;
+        font-weight: bold;
+        color: #3d2959;
+    }
+
+    .subtitle {
+        font-size: 16px;
+        color: #4b4b4b;
+        margin-bottom: 20px;
+    }
+
+    .lesson-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .lesson-item {
+        display: flex;
+        align-items: center;
+        width: 90%;
+        background: linear-gradient(to right, #9e9e9f, #b9b8b7);
+        padding: 10px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        overflow: hidden;
+        transition: 0.3s;
+        cursor: pointer; /* Shows a pointer when hovering */
+    }
+
+    .lesson-item:hover {
+        transform: scale(1.05); /* Slight zoom effect on hover */
+    }
+
+    .lesson-item img {
+        width: 100px;
+        height: 80px;
+        border-radius: 8px;
+        margin-right: 10px;
+        object-fit: cover;
+    }
+
+    .dashboard-container {
+        text-align: center;
+        padding: 10px 20px;
+    }
+    nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #e1dee7, #eae7e8); /* Gradient background */
+    padding: 12px 0;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+nav a {
+    background: #fff;
+    color: #3d2959;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+nav a:hover {
+    background: #f5d76e;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+nav a:active {
+    transform: scale(0.95);
+}
+
+</style>

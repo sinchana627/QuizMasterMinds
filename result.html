@@ -1,0 +1,94 @@
+{% block content %}
+<style>
+    /* Container Styling */
+    .result-container {
+        text-align: center;
+        padding: 30px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        width: 60%;
+        margin: auto;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        color: #007bff;
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    /* Score Display */
+    .score-display {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 20px;
+    }
+
+    .score-item {
+        background: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1);
+        width: 150px;
+    }
+
+    .big-number {
+        font-size: 24px;
+        font-weight: bold;
+        color: #28a745;
+    }
+
+    /* Buttons */
+    .result-actions {
+        margin-top: 20px;
+    }
+
+    .result-btn {
+        background-color: #28a745;
+        color: white;
+        text-decoration: none;
+        padding: 12px 20px;
+        margin: 5px;
+        display: inline-block;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: background 0.3s ease-in-out;
+    }
+
+    .result-btn.secondary {
+        background-color: #007bff;
+    }
+
+    .result-btn:nth-child(3) {
+        background-color: #dc3545;
+    }
+
+    .result-btn:hover {
+        opacity: 0.8;
+    }
+</style>
+
+<div class="result-container">
+    <h2>Quiz Completed!</h2>
+
+    <div class="score-display">
+        <div class="score-item">
+            <h3>Final Score</h3>
+            <p class="big-number">{{ score }}</p>
+        </div>
+
+        <div class="score-item">
+            <h3>Points Earned</h3>
+            <p class="big-number">{{ coins_earned }}</p>
+        </div>
+    </div>
+
+    <div class="result-actions">
+        <a href="{% url 'category' category.id %}" class="result-btn">Play Again</a>
+        <a href="{% url 'home' %}" class="result-btn secondary">Back to Categories</a>
+        <a href="{% url 'leaderboard' %}" class="result-btn secondary">View Leaderboard</a>
+    </div>
+</div>
+
+{% endblock %}

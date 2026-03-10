@@ -1,0 +1,78 @@
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #d5d1da, #606263); /* Purple to Blue Gradient */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+/* Lessons Container */
+.lessons-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 80%;
+    max-width: 600px;
+}
+
+/* Page Title */
+.lessons-container h2 {
+    font-size: 26px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Lesson Sections */
+.lesson-section {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+/* Section Titles */
+.lesson-section h3 {
+    font-size: 20px;
+    color: #bdc8d3;
+    margin-bottom: 10px;
+}
+
+/* Lists */
+.lesson-section ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.lesson-section li {
+    font-size: 14px;
+    color: #555;
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.lesson-section li:last-child {
+    border-bottom: none;
+}
+
+/* Scoring Description */
+.lesson-section p {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .lessons-container {
+        width: 90%;
+    }
+}

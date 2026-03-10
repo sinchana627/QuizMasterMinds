@@ -1,0 +1,71 @@
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #eff1f4, #313132); /* Dark Blue Gradient */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+/* Leaderboard Container */
+.leaderboard-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+/* Page Title */
+.leaderboard-container h2 {
+    font-size: 26px;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+/* Leaderboard Table */
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.leaderboard-table th, .leaderboard-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+.leaderboard-table th {
+    background-color: #f3f5f8;
+    color: rgb(48, 45, 45);
+    font-size: 16px;
+}
+
+.leaderboard-table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Highlight the Current User */
+.current-user {
+    background-color: #f3f1eb !important; /* Gold color for highlighting */
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .leaderboard-container {
+        width: 95%;
+    }
+
+    .leaderboard-table th, .leaderboard-table td {
+        font-size: 14px;
+        padding: 8px;
+    }
+}

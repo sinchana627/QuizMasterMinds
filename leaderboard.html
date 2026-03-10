@@ -1,0 +1,71 @@
+{% extends 'quiz/base.html' %}
+
+{% block content %}
+
+<div class="leaderboard-container">
+    <style>
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        background: linear-gradient(to right, #e1dee7, #eae7e8); /* Gradient background */
+        padding: 12px 0;
+        border-radius: 10px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    nav a {
+        background: #fff;
+        color: #3d2959;
+        font-size: 16px;
+        font-weight: bold;
+        padding: 12px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    nav a:hover {
+        background: #f5d76e;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+    }
+    
+    nav a:active {
+        transform: scale(0.95);
+    }
+</style>
+<nav>
+    <a href="{% url 'home' %}" class="btn btn-primary">Home</a>
+    <a href="{% url 'logout' %}" class="btn btn-primary">Logout</a>
+</nav>
+
+    <h2>Top Players</h2>
+      
+    <table class="leaderboard-table">
+      
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Total Score</th>
+                <th>Coins</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for profile in top_players %}
+            <tr {% if profile.user == user %}class="current-user"{% endif %}>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ profile.user.username }}</td>
+                <td>{{ profile.total_score }}</td>
+                <td>{{ profile.coins }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

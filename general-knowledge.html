@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Knowledge Lesson</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            width: 60%;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .lesson-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3d2959;
+            margin-bottom: 20px;
+        }
+
+        .lesson-image {
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-description {
+            font-size: 16px;
+            line-height: 1.6;
+            text-align: justify;
+            color: #333;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #955dcf;
+        }
+        nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #ddd9e6, #f8eaec); /* Gradient background */
+    padding: 12px 0;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+nav a {
+    background: #fff;
+    color: #3d2959;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+nav a:hover {
+    background: #f5d76e;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+nav a:active {
+    transform: scale(0.95);
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+        
+            <a href="{% url 'home' %}" class="btn btn-primary">Home</a>
+            <a href="{% url 'lessons' %}" class="btn btn-primary">Lessons</a>
+            <a href="{% url 'logout' %}" class="btn btn-primary">Logout</a>
+        </nav>
+        <h1 class="lesson-title">General Knowledge Lesson</h1>
+        
+        <img src="https://u3asunshine.org.au/newweb/wp-content/uploads/2021/10/general-knowledge.jpg" 
+             alt="General Knowledge" 
+             class="lesson-image">
+        
+        <p class="lesson-description">
+            General knowledge refers to the broad range of information and facts that an individual gains through continuous learning and observation. 
+            It includes knowledge about various subjects like <span class="highlight">history, science, geography, politics, current affairs, sports</span>, and more.
+        </p>
+
+        <h2>📌 Importance of General Knowledge</h2>
+        <p class="lesson-description">
+            General knowledge plays a crucial role in <span class="highlight">personal and intellectual development</span>. 
+            It enhances an individual's understanding of the world, helps in making informed decisions, and boosts confidence.
+        </p>
+
+        <h2>🌎 Types of General Knowledge</h2>
+        <ul class="lesson-description">
+            <li><b>Current Affairs:</b> Recent events happening worldwide, such as political changes, scientific discoveries, and global issues.</li>
+            <li><b>History:</b> Knowledge about ancient civilizations, historical events, and famous personalities.</li>
+            <li><b>Geography:</b> Understanding continents, countries, rivers, mountains, and climates.</li>
+            <li><b>Science & Technology:</b> Awareness of inventions, space exploration, and advancements in technology.</li>
+            <li><b>Sports & Entertainment:</b> Information about sports events, athletes, movies, and cultural events.</li>
+            <li><b>Politics & Economics:</b> Understanding the political system, government policies, and global trade.</li>
+        </ul>
+
+        <h2>⭐ Benefits of Having Good General Knowledge</h2>
+        <ul class="lesson-description">
+            <li><b>Boosts Confidence:</b> Helps in discussions and debates.</li>
+            <li><b>Improves Decision-Making:</b> Assists in making better life choices.</li>
+            <li><b>Encourages Creativity:</b> Exposure to new cultures and ideas fosters innovation.</li>
+            <li><b>Helps in Competitive Exams:</b> Essential for exams like UPSC, SSC, and other government jobs.</li>
+            <li><b>Builds Social Connections:</b> Makes communication easier.</li>
+        </ul>
+    </div>
+
+</body>
+</html>

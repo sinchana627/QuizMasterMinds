@@ -1,0 +1,104 @@
+{% load static %}
+
+{% block content %}
+<div class="quiz-container">
+    <div class="quiz-card">
+        
+       <h2>{{ category.name }}</h2>
+    <p>{{ category.description }}</p>
+        
+        <ul class="quiz-info">
+            <li>5 Random questions</li>
+            <li>New questions every game</li>
+            <li>4 Potential Answers</li>
+            <li>3 Lives</li>
+            <li>10 Seconds for text</li>
+        </ul>
+        
+        <a href="{% url 'start_quiz' category.id %}" class="start-btn">Start Quiz</a>
+    </div>
+</div>
+{% endblock %}
+
+<style>
+    /* Font Family */
+    body {
+        font-family: 'Poppins', Arial, sans-serif; /* ✅ Matches other subjects */
+        background: linear-gradient(to bottom, #ccd7e5, #706d6b); /* ✅ Same gradient */
+    }
+
+    /* Container Styling */
+    .quiz-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    /* Quiz Card Styling */
+    .quiz-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+        max-width: 400px;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    .quiz-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Image Styling */
+    .quiz-icon {
+        width: 100px;
+        margin-bottom: 15px;
+    }
+
+    /* Quiz Info Styling */
+    .quiz-info {
+        list-style: none; /* ✅ Matches other subjects */
+        padding: 0;
+        text-align: center;
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+    .quiz-info li {
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .quiz-info li::before {
+        content: "🎨"; /* ✅ Custom icon for Art & Culture */
+        font-size: 18px;
+    }
+
+    /* Play Button Styling */
+    .start-btn {
+    background-color: #4CAF50; /* Green */
+    color: white;
+    font-size: 18px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.start-btn:hover {
+    background-color: #45a049;
+}
+
+.start-btn:active {
+    background-color: #3e8e41;
+}
+
+</style>
