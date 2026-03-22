@@ -16,9 +16,7 @@ QuizMasterMinds is a web-based quiz application built using Django. It allows us
 - Frontend: HTML, CSS, JavaScript
 - Database: SQLite / MySQL
 
-## 📸 Screenshots
 
-(Add images below)
 
 
 
